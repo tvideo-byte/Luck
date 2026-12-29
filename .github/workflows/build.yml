@@ -1,0 +1,20 @@
+name: Build Lucky Wand Mod
+on: [workflow_dispatch, push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o LuckyWandJava_Fabric_1.21.11_v3_GitHubReady.zip -d modsrc
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.12'
+      - run: cd modsrc && gradle build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: luckywand-jar
+          path: modsrc/build/libs/*.jar
