@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o LuckyWandJava_Fabric_1.21.11_v3_FIXED.zip -d modsrc
+      - run: unzip -o "$(ls -t *.zip | head -n1)" -d modsrc
       - uses: actions/setup-java@v4
         with:
           java-version: '21'
